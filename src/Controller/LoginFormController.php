@@ -2,7 +2,7 @@
 
 namespace Alura\Mvc\Controller;
 
-class LoginFormController implements Controller
+class LoginFormController extends ControllerWithHtml implements Controller
 {
 
     public function processaRequisicao():void
@@ -11,6 +11,6 @@ class LoginFormController implements Controller
             header('Location: /');
         }
 
-        require_once __DIR__ . "/../../templates/login-form.php";
+        $this->renderTemplate('login-form');
     }
 }
