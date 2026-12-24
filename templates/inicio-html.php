@@ -28,3 +28,5 @@
     </nav>
 
 </header>
+
+<h2 class="formulario__titulo erro"><?= isset($_SESSION['error_message']) ? $_SESSION['error_message'] : null; ?></h2>

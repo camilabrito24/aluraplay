@@ -11,6 +11,6 @@ class LoginFormController extends ControllerWithHtml implements Controller
             header('Location: /');
         }
 
-        $this->renderTemplate('login-form');
+        echo $this->renderTemplate('login-form');
     }
 }

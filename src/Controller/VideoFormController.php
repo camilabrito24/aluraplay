@@ -20,6 +20,6 @@ class VideoFormController extends ControllerWithHtml implements Controller
             $video = $this->videoRepository->find($id);
         }
 
-        $this->renderTemplate('video-form', ['video' => $video]);
+        echo $this->renderTemplate('video-form', ['video' => $video]);
     }
 }
