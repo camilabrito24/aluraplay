@@ -2,12 +2,15 @@
 
 namespace Alura\Mvc\Controller;
 
+use Alura\Mvc\Helper\FlashMessageTrait;
 use Alura\Mvc\Repository\VideoRepository;
 use Alura\Mvc\Entity\Video;
 use finfo;
 
 readonly class VideoUpdateController implements Controller
 {
+
+    use FlashMessageTrait;
 
     public function __construct(private VideoRepository $videoRepository)
     {
@@ -17,7 +20,9 @@ readonly class VideoUpdateController implements Controller
     {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if ($id === false || $id === null){
-            header('Location: /?sucesso=0');
+
+            $this->addErrorMessage('❌ Id não informado.');
+            header('Location: /');
             exit();
         }
 
@@ -25,7 +30,8 @@ readonly class VideoUpdateController implements Controller
         $title = filter_input(INPUT_POST,'titulo');
 
         if($url === false || $title === false) {
-            header('Location: /?sucesso=0');
+            $this->addErrorMessage('❌ Título não informado ou Url inválida.');
+            header('Location: /');
             exit();
         }
 
@@ -49,9 +55,10 @@ readonly class VideoUpdateController implements Controller
         $result = $this->videoRepository->update($video);
 
         if($result === false){
-            header('Location: /?sucesso=0');
+            $this->addErrorMessage('❌ Erro ao atualizar o vídeo.');
+            header('Location: /');
         } else {
-            header('Location: /?sucesso=3');
+            header('Location: /');
         }
     }
 }
