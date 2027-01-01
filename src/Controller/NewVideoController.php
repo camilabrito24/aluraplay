@@ -6,6 +6,9 @@ use Alura\Mvc\Helper\FlashMessageTrait;
 use Alura\Mvc\Repository\VideoRepository;
 use Alura\Mvc\Entity\Video;
 use finfo;
+use Nyholm\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 readonly class NewVideoController implements Controller
 {
@@ -14,15 +17,16 @@ readonly class NewVideoController implements Controller
     {
     }
 
-    public function processaRequisicao(): void
+    public function processaRequisicao(ServerRequestInterface $request): ResponseInterface
     {
         $url = filter_input(INPUT_POST,'url',FILTER_VALIDATE_URL);
         $title = filter_input(INPUT_POST,'titulo');
 
         if($url === false || $title === false) {
             $this->addErrorMessage('❌ Título não informado ou Url inválida.');
-            header('Location: /');
-            return;
+            return new Response(302,[
+                'Location' => '/?'
+            ]);
         }
 
         $video = new Video($url,$title);
@@ -44,9 +48,13 @@ readonly class NewVideoController implements Controller
 
         if($result === false){
             $this->addErrorMessage('❌ Erro ao inserir o video.');
-            header('Location: /');
+            return new Response(302,[
+                'Location' => '/?'
+            ]);
         } else {
-            header('Location: /');
+            return new Response(302,[
+                'Location' => '/?'
+            ]);
         }
 
     }

@@ -6,6 +6,6 @@ trait FlashMessageTrait
 {
     private function addErrorMessage(string $errorMessage): void
     {
-        $_SESSION['errorMessage'] = $errorMessage;
+        $_SESSION['error_message'] = $errorMessage;
     }
 }

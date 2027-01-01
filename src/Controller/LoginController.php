@@ -4,6 +4,9 @@ namespace Alura\Mvc\Controller;
 
 use Alura\Mvc\Helper\FlashMessageTrait;
 use Alura\Mvc\Repository\UserRepository;
+use Nyholm\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 class LoginController implements Controller
 {
@@ -13,7 +16,7 @@ class LoginController implements Controller
     {
     }
 
-    public function processaRequisicao(): void
+    public function processaRequisicao(ServerRequestInterface $request): ResponseInterface
     {
         $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
         $password = filter_input(INPUT_POST, 'password');
@@ -35,10 +38,14 @@ class LoginController implements Controller
 
         if($correctPassword){
             $_SESSION['logado'] = true;
-            header("Location: /");
+            return new Response(302,[
+                'Location' => '/'
+            ]);
         } else {
             $this->addErrorMessage('❌ Usuário ou senha inválidos.');
-            header('Location: login?');
+            return new Response(302,[
+                'Location' => 'login?'
+            ]);
         }
     }
 }

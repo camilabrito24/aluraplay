@@ -6,6 +6,9 @@ use Alura\Mvc\Helper\FlashMessageTrait;
 use Alura\Mvc\Repository\VideoRepository;
 use Alura\Mvc\Entity\Video;
 use finfo;
+use Nyholm\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 readonly class VideoUpdateController implements Controller
 {
@@ -16,14 +19,15 @@ readonly class VideoUpdateController implements Controller
     {
     }
 
-    public function processaRequisicao(): void
+    public function processaRequisicao(ServerRequestInterface $request): ResponseInterface
     {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if ($id === false || $id === null){
 
             $this->addErrorMessage('❌ Id não informado.');
-            header('Location: /');
-            exit();
+            return new Response(302,[
+                'Location' => '/'
+            ]);
         }
 
         $url = filter_input(INPUT_POST,'url',FILTER_VALIDATE_URL);
@@ -31,8 +35,9 @@ readonly class VideoUpdateController implements Controller
 
         if($url === false || $title === false) {
             $this->addErrorMessage('❌ Título não informado ou Url inválida.');
-            header('Location: /');
-            exit();
+            return new Response(302,[
+                'Location' => '/'
+            ]);
         }
 
         $video = new Video($url,$title);
@@ -56,9 +61,13 @@ readonly class VideoUpdateController implements Controller
 
         if($result === false){
             $this->addErrorMessage('❌ Erro ao atualizar o vídeo.');
-            header('Location: /');
+            return new Response(302,[
+                'Location' => '/'
+            ]);
         } else {
-            header('Location: /');
+            return new Response(302,[
+                'Location' => '/'
+            ]);
         }
     }
 }
